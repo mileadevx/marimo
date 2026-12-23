@@ -31,7 +31,7 @@ jobs:
       github.event.issue.pull_request &&
       contains(github.event.comment.body, '/marimo create-test-release')
     name: 📤 Publish test release
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: testpypi
     permissions:
       contents: read
@@ -166,7 +166,7 @@ jobs:
   update_pr_comment:
     name: 📝 Update PR Comment
     needs: [create-test-release, publish_wasm_test]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: always()
     steps:
       - name: ⬇️ Checkout repo

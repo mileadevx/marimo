@@ -18,7 +18,7 @@ env:
   UV_EXCLUDE_NEWER: "7 days"
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       cli: ${{ steps.filter.outputs.cli }}
     steps:
@@ -35,7 +35,7 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.cli == 'true' }}
     name: Build marimo wheel
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 8 # 2024-01-18
     permissions:
       contents: read
@@ -107,7 +107,7 @@ jobs:
     needs: [changes, build_wheel]
     if: ${{ needs.changes.outputs.cli == 'true' }}
     name: Test Pyodide
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
 
     steps:
@@ -183,7 +183,7 @@ jobs:
   test_examples:
     needs: [changes]
     name: Tests examples and smoke_tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 3 # 2024-01-18 avg: 0.3m max: 0.5m
 
     steps:
